@@ -53,6 +53,21 @@ Each knowledge card provides:
 
 ---
 
+## AI-Powered Adaptive Learning
+
+The app now includes an AI-powered learning layer that generates personalized concept nodes, tracks mastery, and adapts recommendations over time.
+
+Features:
+
+* AI Dashboard for connection health, graph progress, and analytics
+* AI Mastery page for tracking concept mastery and recommended learning paths
+* AI Settings page with Gemini API key override, connection test, and cache management
+* Optional Google Gemini API integration via environment variable
+* Local fallback generation when Gemini is not configured or unavailable
+* Knowledge graph nodes, topic registry, and AI analytics stored locally
+
+---
+
 ## Quiz System
 
 Test your knowledge through interactive quizzes.
@@ -353,9 +368,9 @@ Deployment:
 
 No backend required.
 
-No external AI APIs required.
+Optional external AI API support via Google Gemini.
 
-Fully client-side.
+Fully client-side with optional AI integration.
 
 ---
 
@@ -378,6 +393,18 @@ cd knowledgeverse-rpg
 ```bash
 npm install
 ```
+
+## Set Up Environment Variables
+
+Create a `.env` file in the project root with:
+
+```env
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+This is optional. If not set, the app will still run using local fallback content generation.
+
+> Do not commit `.env` to source control.
 
 ## Start Development Server
 
