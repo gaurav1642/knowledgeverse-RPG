@@ -1,0 +1,61 @@
+import type { DailyQuest } from '@/types'
+
+export function generateDailyQuests(): DailyQuest[] {
+  return [
+    {
+      id: 'dq-learn-5',
+      title: 'Knowledge Seeker',
+      description: 'Learn 5 knowledge cards today',
+      type: 'learn_cards',
+      target: 5,
+      progress: 0,
+      xpReward: 50,
+      goldReward: 10,
+      completed: false,
+    },
+    {
+      id: 'dq-learn-10',
+      title: 'Scholar\'s Path',
+      description: 'Learn 10 knowledge cards today',
+      type: 'learn_cards',
+      target: 10,
+      progress: 0,
+      xpReward: 100,
+      goldReward: 25,
+      completed: false,
+    },
+    {
+      id: 'dq-quiz-3',
+      title: 'Quiz Master',
+      description: 'Complete 3 quizzes today',
+      type: 'complete_quizzes',
+      target: 3,
+      progress: 0,
+      xpReward: 75,
+      goldReward: 15,
+      completed: false,
+    },
+    {
+      id: 'dq-xp-200',
+      title: 'XP Hunter',
+      description: 'Earn 200 XP today',
+      type: 'earn_xp',
+      target: 200,
+      progress: 0,
+      xpReward: 50,
+      goldReward: 20,
+      completed: false,
+    },
+    {
+      id: 'dq-streak',
+      title: 'Streak Keeper',
+      description: 'Maintain your daily streak',
+      type: 'maintain_streak',
+      target: 1,
+      progress: 0,
+      xpReward: 30,
+      goldReward: 5,
+      completed: false,
+    },
+  ]
+}
