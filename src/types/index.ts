@@ -71,6 +71,197 @@ export interface QuizQuestion {
   options: string[]
   correctIndex: number
   explanation: string
+  stage?: 'recall' | 'understanding' | 'application' | 'analysis' | 'review'
+}
+
+export type MasteryLevel = 'new' | 'learning' | 'practicing' | 'mastered' | 'expert'
+
+export interface KnowledgeConcept {
+  id: string
+  title: string
+  description: string
+  category: Category
+  difficulty: Difficulty
+  relatedConceptIds: string[]
+  prerequisiteIds: string[]
+  nextConceptIds: string[]
+  mastery: MasteryLevel
+  score: number
+  lastReviewed: string
+}
+
+export interface KnowledgeGraph {
+  nodes: KnowledgeConcept[]
+}
+
+export interface TopicRegistryEntry {
+  id: string
+  title: string
+  category: Category
+  learned: boolean
+  generated: boolean
+  completed: boolean
+  active: boolean
+}
+
+export interface AICacheEntry {
+  id: string
+  fingerprint: string
+  type: 'card' | 'quiz' | 'dungeon' | 'boss' | 'topic'
+  createdAt: string
+  metadata: Record<string, string | number | boolean>
+}
+
+export interface AIAnalytics {
+  generatedCards: number
+  generatedQuizzes: number
+  generatedDungeons: number
+  generatedBosses: number
+  masteredConcepts: number
+  apiCalls: number
+  cacheHits: number
+  cacheMisses: number
+}
+
+export interface AISettings {
+  enabled: boolean
+  apiKeyOverride: string
+  cacheEnabled: boolean
+  connectionTested: boolean
+  lastConnectionStatus: string
+}
+
+export type LootRarity = 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary' | 'Mythic'
+export type ChestType = 'Wooden Chest' | 'Silver Chest' | 'Golden Chest' | 'Mythic Chest'
+export type SpinRewardType = 'XP' | 'Gold' | 'Rare Item' | 'Epic Item' | 'Bonus Quest' | 'Skill Point'
+export type CollectionCategory = 'Scientists' | 'Inventors' | 'Philosophers' | 'Entrepreneurs' | 'Historical Figures'
+export type RealLifeQuestType = 'reading' | 'study' | 'coding' | 'health' | 'vocabulary' | 'planning' | 'practice' | 'review' | 'project' | 'teaching' | 'wellness' | 'writing' | 'networking' | 'bonus'
+
+export interface LootItem {
+  id: string
+  name: string
+  description: string
+  rarity: LootRarity
+  icon: string
+  value: number
+}
+
+export interface InventoryItem extends LootItem {
+  acquiredDate: string
+  favorite: boolean
+  source: string
+}
+
+export interface CollectionCard {
+  id: string
+  name: string
+  category: CollectionCategory
+  biography: string
+  achievements: string[]
+  knowledgeBonus: string
+  portrait: string
+}
+
+export interface PetProfile {
+  id: string
+  name: string
+  description: string
+  icon: string
+  rarity: LootRarity
+  bonus: {
+    xpBoost: number
+    goldBoost: number
+    quizAccuracy: number
+  }
+}
+
+export interface OwnedPet {
+  id: string
+  level: number
+  xp: number
+  unlocked: boolean
+  favorite: boolean
+}
+
+export interface DungeonRoom {
+  id: string
+  title: string
+  description: string
+  completed: boolean
+  rewardXp: number
+  rewardGold: number
+  itemId?: string
+}
+
+export interface BossEncounter {
+  completed: boolean
+  questions: BossQuestion[]
+  currentQuestionIndex: number
+}
+
+export interface DungeonState {
+  id: string
+  theme: string
+  themeIcon: string
+  generatedDate: string
+  rooms: DungeonRoom[]
+  miniBoss: BossEncounter
+  finalBoss: BossEncounter
+  completed: boolean
+  rewards: {
+    xp: number
+    gold: number
+    itemIds: string[]
+  }
+}
+
+export interface DungeonHistoryEntry {
+  date: string
+  theme: string
+  result: 'victory' | 'defeat'
+  xp: number
+  gold: number
+  itemIds: string[]
+}
+
+export interface ChestHistoryEntry {
+  id: string
+  type: ChestType
+  openedDate: string
+  rewards: {
+    xp: number
+    gold: number
+    itemIds: string[]
+  }
+}
+
+export interface RealLifeQuest {
+  id: string
+  title: string
+  description: string
+  xpReward: number
+  goldReward: number
+  skillPointReward: number
+  completed: boolean
+  createdDate: string
+  type: RealLifeQuestType
+}
+
+export interface SeasonEntry {
+  id: string
+  title: string
+  startDate: string
+  endDate: string
+  xpEarned: number
+  goldEarned: number
+  achievementsUnlocked: string[]
+  leaderboard: { name: string; score: number }[]
+  archived: boolean
+}
+
+export interface SeasonState {
+  currentSeasonId: string
+  seasons: SeasonEntry[]
 }
 
 export interface Achievement {
@@ -78,7 +269,7 @@ export interface Achievement {
   name: string
   description: string
   icon: string
-  category: 'learning' | 'streak' | 'level' | 'quiz' | 'category' | 'boss' | 'special'
+  category: 'learning' | 'streak' | 'level' | 'quiz' | 'category' | 'boss' | 'special' | 'loot' | 'dungeon' | 'collection' | 'pet' | 'season'
   requirement: number
   xpReward: number
   goldReward: number
@@ -167,6 +358,7 @@ export interface GameSettings {
   darkMode: boolean
   soundEffects: boolean
   animations: boolean
+  aiEnabled: boolean
 }
 
 export interface GameState {
@@ -185,6 +377,23 @@ export interface GameState {
   settings: GameSettings
   feedIndex: number
   totalXpEarned: number
+  inventory: InventoryItem[]
+  recentLoot: InventoryItem[]
+  unlockedCollectionIds: string[]
+  ownedPets: OwnedPet[]
+  activePetId: string
+  currentDungeon: DungeonState
+  dungeonHistory: DungeonHistoryEntry[]
+  lastSpinDate: string
+  chestHistory: ChestHistoryEntry[]
+  realLifeQuests: RealLifeQuest[]
+  seasonState: SeasonState
+  knowledgeGraph: KnowledgeGraph
+  topicRegistry: TopicRegistryEntry[]
+  conceptMastery: Record<string, { level: MasteryLevel; score: number; updatedAt: string }>
+  aiCache: AICacheEntry[]
+  aiAnalytics: AIAnalytics
+  aiSettings: AISettings
 }
 
 export interface Notification {

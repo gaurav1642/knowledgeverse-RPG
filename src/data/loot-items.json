@@ -1,0 +1,802 @@
+[
+  {
+    "id": "item-001",
+    "name": "Ancient Book 1",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83d\udcda",
+    "value": 10
+  },
+  {
+    "id": "item-002",
+    "name": "Philosopher Scroll 2",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83d\udcdc",
+    "value": 15
+  },
+  {
+    "id": "item-003",
+    "name": "AI Core 3",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83e\udd16",
+    "value": 20
+  },
+  {
+    "id": "item-004",
+    "name": "Dragon Knowledge Crystal 4",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83d\udc09",
+    "value": 25
+  },
+  {
+    "id": "item-005",
+    "name": "Wisdom Crown 5",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83d\udc51",
+    "value": 30
+  },
+  {
+    "id": "item-006",
+    "name": "Quantum Tome 6",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83d\udcd6",
+    "value": 35
+  },
+  {
+    "id": "item-007",
+    "name": "Mystic Ink 7",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83e\udeb6",
+    "value": 40
+  },
+  {
+    "id": "item-008",
+    "name": "Legendary Quill 8",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\u2712\ufe0f",
+    "value": 45
+  },
+  {
+    "id": "item-009",
+    "name": "Timeworn Tome 9",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\u23f3",
+    "value": 50
+  },
+  {
+    "id": "item-010",
+    "name": "Astral Lens 10",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83d\udd2d",
+    "value": 55
+  },
+  {
+    "id": "item-011",
+    "name": "Rune Tablet 11",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83e\udea8",
+    "value": 60
+  },
+  {
+    "id": "item-012",
+    "name": "Echoing Codex 12",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83d\udcd8",
+    "value": 65
+  },
+  {
+    "id": "item-013",
+    "name": "Solar Sapphire 13",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83d\udc8e",
+    "value": 70
+  },
+  {
+    "id": "item-014",
+    "name": "Lunar Compass 14",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83e\udded",
+    "value": 75
+  },
+  {
+    "id": "item-015",
+    "name": "Cognitive Mirror 15",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83e\ude9e",
+    "value": 80
+  },
+  {
+    "id": "item-016",
+    "name": "Memory Phial 16",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\ud83e\uddea",
+    "value": 85
+  },
+  {
+    "id": "item-017",
+    "name": "Oracle Dust 17",
+    "description": "A common piece of lore that grants insight and treasure value.",
+    "rarity": "Common",
+    "icon": "\u2728",
+    "value": 90
+  },
+  {
+    "id": "item-018",
+    "name": "Elemental Chart 18",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\uddfa\ufe0f",
+    "value": 95
+  },
+  {
+    "id": "item-019",
+    "name": "Spellstone 19",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83e\ude84",
+    "value": 100
+  },
+  {
+    "id": "item-020",
+    "name": "Aether Rune 20",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\udd2e",
+    "value": 105
+  },
+  {
+    "id": "item-021",
+    "name": "Ancient Book 21",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\udcda",
+    "value": 110
+  },
+  {
+    "id": "item-022",
+    "name": "Philosopher Scroll 22",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\udcdc",
+    "value": 115
+  },
+  {
+    "id": "item-023",
+    "name": "AI Core 23",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83e\udd16",
+    "value": 120
+  },
+  {
+    "id": "item-024",
+    "name": "Dragon Knowledge Crystal 24",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\udc09",
+    "value": 125
+  },
+  {
+    "id": "item-025",
+    "name": "Wisdom Crown 25",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\udc51",
+    "value": 130
+  },
+  {
+    "id": "item-026",
+    "name": "Quantum Tome 26",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\udcd6",
+    "value": 135
+  },
+  {
+    "id": "item-027",
+    "name": "Mystic Ink 27",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83e\udeb6",
+    "value": 140
+  },
+  {
+    "id": "item-028",
+    "name": "Legendary Quill 28",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\u2712\ufe0f",
+    "value": 145
+  },
+  {
+    "id": "item-029",
+    "name": "Timeworn Tome 29",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\u23f3",
+    "value": 150
+  },
+  {
+    "id": "item-030",
+    "name": "Astral Lens 30",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\udd2d",
+    "value": 155
+  },
+  {
+    "id": "item-031",
+    "name": "Rune Tablet 31",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83e\udea8",
+    "value": 160
+  },
+  {
+    "id": "item-032",
+    "name": "Echoing Codex 32",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\udcd8",
+    "value": 165
+  },
+  {
+    "id": "item-033",
+    "name": "Solar Sapphire 33",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83d\udc8e",
+    "value": 170
+  },
+  {
+    "id": "item-034",
+    "name": "Lunar Compass 34",
+    "description": "A uncommon piece of lore that grants insight and treasure value.",
+    "rarity": "Uncommon",
+    "icon": "\ud83e\udded",
+    "value": 175
+  },
+  {
+    "id": "item-035",
+    "name": "Cognitive Mirror 35",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83e\ude9e",
+    "value": 180
+  },
+  {
+    "id": "item-036",
+    "name": "Memory Phial 36",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83e\uddea",
+    "value": 185
+  },
+  {
+    "id": "item-037",
+    "name": "Oracle Dust 37",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\u2728",
+    "value": 190
+  },
+  {
+    "id": "item-038",
+    "name": "Elemental Chart 38",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83d\uddfa\ufe0f",
+    "value": 195
+  },
+  {
+    "id": "item-039",
+    "name": "Spellstone 39",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83e\ude84",
+    "value": 200
+  },
+  {
+    "id": "item-040",
+    "name": "Aether Rune 40",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83d\udd2e",
+    "value": 205
+  },
+  {
+    "id": "item-041",
+    "name": "Ancient Book 41",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83d\udcda",
+    "value": 210
+  },
+  {
+    "id": "item-042",
+    "name": "Philosopher Scroll 42",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83d\udcdc",
+    "value": 215
+  },
+  {
+    "id": "item-043",
+    "name": "AI Core 43",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83e\udd16",
+    "value": 220
+  },
+  {
+    "id": "item-044",
+    "name": "Dragon Knowledge Crystal 44",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83d\udc09",
+    "value": 225
+  },
+  {
+    "id": "item-045",
+    "name": "Wisdom Crown 45",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83d\udc51",
+    "value": 230
+  },
+  {
+    "id": "item-046",
+    "name": "Quantum Tome 46",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83d\udcd6",
+    "value": 235
+  },
+  {
+    "id": "item-047",
+    "name": "Mystic Ink 47",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83e\udeb6",
+    "value": 240
+  },
+  {
+    "id": "item-048",
+    "name": "Legendary Quill 48",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\u2712\ufe0f",
+    "value": 245
+  },
+  {
+    "id": "item-049",
+    "name": "Timeworn Tome 49",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\u23f3",
+    "value": 250
+  },
+  {
+    "id": "item-050",
+    "name": "Astral Lens 50",
+    "description": "A rare piece of lore that grants insight and treasure value.",
+    "rarity": "Rare",
+    "icon": "\ud83d\udd2d",
+    "value": 255
+  },
+  {
+    "id": "item-051",
+    "name": "Rune Tablet 51",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83e\udea8",
+    "value": 260
+  },
+  {
+    "id": "item-052",
+    "name": "Echoing Codex 52",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83d\udcd8",
+    "value": 265
+  },
+  {
+    "id": "item-053",
+    "name": "Solar Sapphire 53",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83d\udc8e",
+    "value": 270
+  },
+  {
+    "id": "item-054",
+    "name": "Lunar Compass 54",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83e\udded",
+    "value": 275
+  },
+  {
+    "id": "item-055",
+    "name": "Cognitive Mirror 55",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83e\ude9e",
+    "value": 280
+  },
+  {
+    "id": "item-056",
+    "name": "Memory Phial 56",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83e\uddea",
+    "value": 285
+  },
+  {
+    "id": "item-057",
+    "name": "Oracle Dust 57",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\u2728",
+    "value": 290
+  },
+  {
+    "id": "item-058",
+    "name": "Elemental Chart 58",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83d\uddfa\ufe0f",
+    "value": 295
+  },
+  {
+    "id": "item-059",
+    "name": "Spellstone 59",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83e\ude84",
+    "value": 300
+  },
+  {
+    "id": "item-060",
+    "name": "Aether Rune 60",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83d\udd2e",
+    "value": 305
+  },
+  {
+    "id": "item-061",
+    "name": "Ancient Book 61",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83d\udcda",
+    "value": 310
+  },
+  {
+    "id": "item-062",
+    "name": "Philosopher Scroll 62",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83d\udcdc",
+    "value": 315
+  },
+  {
+    "id": "item-063",
+    "name": "AI Core 63",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83e\udd16",
+    "value": 320
+  },
+  {
+    "id": "item-064",
+    "name": "Dragon Knowledge Crystal 64",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83d\udc09",
+    "value": 325
+  },
+  {
+    "id": "item-065",
+    "name": "Wisdom Crown 65",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83d\udc51",
+    "value": 330
+  },
+  {
+    "id": "item-066",
+    "name": "Quantum Tome 66",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83d\udcd6",
+    "value": 335
+  },
+  {
+    "id": "item-067",
+    "name": "Mystic Ink 67",
+    "description": "A epic piece of lore that grants insight and treasure value.",
+    "rarity": "Epic",
+    "icon": "\ud83e\udeb6",
+    "value": 340
+  },
+  {
+    "id": "item-068",
+    "name": "Legendary Quill 68",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\u2712\ufe0f",
+    "value": 345
+  },
+  {
+    "id": "item-069",
+    "name": "Timeworn Tome 69",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\u23f3",
+    "value": 350
+  },
+  {
+    "id": "item-070",
+    "name": "Astral Lens 70",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83d\udd2d",
+    "value": 355
+  },
+  {
+    "id": "item-071",
+    "name": "Rune Tablet 71",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83e\udea8",
+    "value": 360
+  },
+  {
+    "id": "item-072",
+    "name": "Echoing Codex 72",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83d\udcd8",
+    "value": 365
+  },
+  {
+    "id": "item-073",
+    "name": "Solar Sapphire 73",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83d\udc8e",
+    "value": 370
+  },
+  {
+    "id": "item-074",
+    "name": "Lunar Compass 74",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83e\udded",
+    "value": 375
+  },
+  {
+    "id": "item-075",
+    "name": "Cognitive Mirror 75",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83e\ude9e",
+    "value": 380
+  },
+  {
+    "id": "item-076",
+    "name": "Memory Phial 76",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83e\uddea",
+    "value": 385
+  },
+  {
+    "id": "item-077",
+    "name": "Oracle Dust 77",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\u2728",
+    "value": 390
+  },
+  {
+    "id": "item-078",
+    "name": "Elemental Chart 78",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83d\uddfa\ufe0f",
+    "value": 395
+  },
+  {
+    "id": "item-079",
+    "name": "Spellstone 79",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83e\ude84",
+    "value": 400
+  },
+  {
+    "id": "item-080",
+    "name": "Aether Rune 80",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83d\udd2e",
+    "value": 405
+  },
+  {
+    "id": "item-081",
+    "name": "Ancient Book 81",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83d\udcda",
+    "value": 410
+  },
+  {
+    "id": "item-082",
+    "name": "Philosopher Scroll 82",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83d\udcdc",
+    "value": 415
+  },
+  {
+    "id": "item-083",
+    "name": "AI Core 83",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83e\udd16",
+    "value": 420
+  },
+  {
+    "id": "item-084",
+    "name": "Dragon Knowledge Crystal 84",
+    "description": "A legendary piece of lore that grants insight and treasure value.",
+    "rarity": "Legendary",
+    "icon": "\ud83d\udc09",
+    "value": 425
+  },
+  {
+    "id": "item-085",
+    "name": "Wisdom Crown 85",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83d\udc51",
+    "value": 430
+  },
+  {
+    "id": "item-086",
+    "name": "Quantum Tome 86",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83d\udcd6",
+    "value": 435
+  },
+  {
+    "id": "item-087",
+    "name": "Mystic Ink 87",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83e\udeb6",
+    "value": 440
+  },
+  {
+    "id": "item-088",
+    "name": "Legendary Quill 88",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\u2712\ufe0f",
+    "value": 445
+  },
+  {
+    "id": "item-089",
+    "name": "Timeworn Tome 89",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\u23f3",
+    "value": 450
+  },
+  {
+    "id": "item-090",
+    "name": "Astral Lens 90",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83d\udd2d",
+    "value": 455
+  },
+  {
+    "id": "item-091",
+    "name": "Rune Tablet 91",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83e\udea8",
+    "value": 460
+  },
+  {
+    "id": "item-092",
+    "name": "Echoing Codex 92",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83d\udcd8",
+    "value": 465
+  },
+  {
+    "id": "item-093",
+    "name": "Solar Sapphire 93",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83d\udc8e",
+    "value": 470
+  },
+  {
+    "id": "item-094",
+    "name": "Lunar Compass 94",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83e\udded",
+    "value": 475
+  },
+  {
+    "id": "item-095",
+    "name": "Cognitive Mirror 95",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83e\ude9e",
+    "value": 480
+  },
+  {
+    "id": "item-096",
+    "name": "Memory Phial 96",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83e\uddea",
+    "value": 485
+  },
+  {
+    "id": "item-097",
+    "name": "Oracle Dust 97",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\u2728",
+    "value": 490
+  },
+  {
+    "id": "item-098",
+    "name": "Elemental Chart 98",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83d\uddfa\ufe0f",
+    "value": 495
+  },
+  {
+    "id": "item-099",
+    "name": "Spellstone 99",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83e\ude84",
+    "value": 500
+  },
+  {
+    "id": "item-100",
+    "name": "Aether Rune 100",
+    "description": "A mythic piece of lore that grants insight and treasure value.",
+    "rarity": "Mythic",
+    "icon": "\ud83d\udd2e",
+    "value": 505
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "pet-01",
+    "name": "Baby Dragon",
+    "description": "A baby dragon that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc09",
+    "rarity": "Common",
+    "bonus": {
+      "xpBoost": 1.0,
+      "goldBoost": 1.0,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-02",
+    "name": "Owl of Wisdom",
+    "description": "A owl of wisdom that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd89",
+    "rarity": "Common",
+    "bonus": {
+      "xpBoost": 1.5,
+      "goldBoost": 1.3,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-03",
+    "name": "AI Companion",
+    "description": "A ai companion that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd16",
+    "rarity": "Common",
+    "bonus": {
+      "xpBoost": 2.0,
+      "goldBoost": 1.6,
+      "quizAccuracy": 3
+    }
+  },
+  {
+    "id": "pet-04",
+    "name": "Phoenix Scholar",
+    "description": "A phoenix scholar that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd85",
+    "rarity": "Common",
+    "bonus": {
+      "xpBoost": 2.5,
+      "goldBoost": 1.9,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-05",
+    "name": "Time Fox",
+    "description": "A time fox that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd8a",
+    "rarity": "Common",
+    "bonus": {
+      "xpBoost": 3.0,
+      "goldBoost": 2.2,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-06",
+    "name": "Sparkling Sprite",
+    "description": "A sparkling sprite that boosts learning with subtle magical bonuses.",
+    "icon": "\u2728",
+    "rarity": "Uncommon",
+    "bonus": {
+      "xpBoost": 1.0,
+      "goldBoost": 1.0,
+      "quizAccuracy": 3
+    }
+  },
+  {
+    "id": "pet-07",
+    "name": "Celestial Cat",
+    "description": "A celestial cat that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83c\udf0c",
+    "rarity": "Uncommon",
+    "bonus": {
+      "xpBoost": 1.5,
+      "goldBoost": 1.3,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-08",
+    "name": "Rune Wolf",
+    "description": "A rune wolf that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc3a",
+    "rarity": "Uncommon",
+    "bonus": {
+      "xpBoost": 2.0,
+      "goldBoost": 1.6,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-09",
+    "name": "Lunar Lynx",
+    "description": "A lunar lynx that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83c\udf19",
+    "rarity": "Uncommon",
+    "bonus": {
+      "xpBoost": 2.5,
+      "goldBoost": 1.9,
+      "quizAccuracy": 3
+    }
+  },
+  {
+    "id": "pet-10",
+    "name": "Aurora Raven",
+    "description": "A aurora raven that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udeb6",
+    "rarity": "Uncommon",
+    "bonus": {
+      "xpBoost": 3.0,
+      "goldBoost": 2.2,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-11",
+    "name": "Gilded Griffin",
+    "description": "A gilded griffin that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd85",
+    "rarity": "Rare",
+    "bonus": {
+      "xpBoost": 1.0,
+      "goldBoost": 1.0,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-12",
+    "name": "Mystic Fox",
+    "description": "A mystic fox that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd8a",
+    "rarity": "Rare",
+    "bonus": {
+      "xpBoost": 1.5,
+      "goldBoost": 1.3,
+      "quizAccuracy": 3
+    }
+  },
+  {
+    "id": "pet-13",
+    "name": "Sage Serpent",
+    "description": "A sage serpent that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc0d",
+    "rarity": "Rare",
+    "bonus": {
+      "xpBoost": 2.0,
+      "goldBoost": 1.6,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-14",
+    "name": "Solar Hare",
+    "description": "A solar hare that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc07",
+    "rarity": "Rare",
+    "bonus": {
+      "xpBoost": 2.5,
+      "goldBoost": 1.9,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-15",
+    "name": "Starlight Pup",
+    "description": "A starlight pup that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc15",
+    "rarity": "Rare",
+    "bonus": {
+      "xpBoost": 3.0,
+      "goldBoost": 2.2,
+      "quizAccuracy": 3
+    }
+  },
+  {
+    "id": "pet-16",
+    "name": "Arcane Owl",
+    "description": "A arcane owl that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd89",
+    "rarity": "Epic",
+    "bonus": {
+      "xpBoost": 1.0,
+      "goldBoost": 1.0,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-17",
+    "name": "Ether Fox",
+    "description": "A ether fox that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd8a",
+    "rarity": "Epic",
+    "bonus": {
+      "xpBoost": 1.5,
+      "goldBoost": 1.3,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-18",
+    "name": "Nimbus Cub",
+    "description": "A nimbus cub that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc08",
+    "rarity": "Epic",
+    "bonus": {
+      "xpBoost": 2.0,
+      "goldBoost": 1.6,
+      "quizAccuracy": 3
+    }
+  },
+  {
+    "id": "pet-19",
+    "name": "Abyssal Hound",
+    "description": "A abyssal hound that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc15",
+    "rarity": "Epic",
+    "bonus": {
+      "xpBoost": 2.5,
+      "goldBoost": 1.9,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-20",
+    "name": "Chrono Drake",
+    "description": "A chrono drake that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc32",
+    "rarity": "Epic",
+    "bonus": {
+      "xpBoost": 3.0,
+      "goldBoost": 2.2,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-21",
+    "name": "Lore Sprite",
+    "description": "A lore sprite that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\uddda",
+    "rarity": "Legendary",
+    "bonus": {
+      "xpBoost": 1.0,
+      "goldBoost": 1.0,
+      "quizAccuracy": 3
+    }
+  },
+  {
+    "id": "pet-22",
+    "name": "Quantum Koala",
+    "description": "A quantum koala that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc28",
+    "rarity": "Legendary",
+    "bonus": {
+      "xpBoost": 1.5,
+      "goldBoost": 1.3,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-23",
+    "name": "Thundershade",
+    "description": "A thundershade that boosts learning with subtle magical bonuses.",
+    "icon": "\u26a1",
+    "rarity": "Legendary",
+    "bonus": {
+      "xpBoost": 2.0,
+      "goldBoost": 1.6,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-24",
+    "name": "Frostbyte",
+    "description": "A frostbyte that boosts learning with subtle magical bonuses.",
+    "icon": "\u2744\ufe0f",
+    "rarity": "Legendary",
+    "bonus": {
+      "xpBoost": 2.5,
+      "goldBoost": 1.9,
+      "quizAccuracy": 3
+    }
+  },
+  {
+    "id": "pet-25",
+    "name": "Mirage Moth",
+    "description": "A mirage moth that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd8b",
+    "rarity": "Legendary",
+    "bonus": {
+      "xpBoost": 3.0,
+      "goldBoost": 2.2,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-26",
+    "name": "Nova Pup",
+    "description": "A nova pup that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83c\udf1f",
+    "rarity": "Mythic",
+    "bonus": {
+      "xpBoost": 1.0,
+      "goldBoost": 1.0,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-27",
+    "name": "Prism Panda",
+    "description": "A prism panda that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc3c",
+    "rarity": "Mythic",
+    "bonus": {
+      "xpBoost": 1.5,
+      "goldBoost": 1.3,
+      "quizAccuracy": 3
+    }
+  },
+  {
+    "id": "pet-28",
+    "name": "Rune Stallion",
+    "description": "A rune stallion that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc0e",
+    "rarity": "Mythic",
+    "bonus": {
+      "xpBoost": 2.0,
+      "goldBoost": 1.6,
+      "quizAccuracy": 1
+    }
+  },
+  {
+    "id": "pet-29",
+    "name": "Shadow Koi",
+    "description": "A shadow koi that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83d\udc1f",
+    "rarity": "Mythic",
+    "bonus": {
+      "xpBoost": 2.5,
+      "goldBoost": 1.9,
+      "quizAccuracy": 2
+    }
+  },
+  {
+    "id": "pet-30",
+    "name": "Zen Fox",
+    "description": "A zen fox that boosts learning with subtle magical bonuses.",
+    "icon": "\ud83e\udd8a",
+    "rarity": "Mythic",
+    "bonus": {
+      "xpBoost": 3.0,
+      "goldBoost": 2.2,
+      "quizAccuracy": 3
+    }
+  }
+]

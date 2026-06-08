@@ -8,11 +8,22 @@ import {
   type ReactNode,
 } from 'react'
 import type {
+  AICacheEntry,
+  AIAnalytics,
+  AISettings,
   Category,
+  ChestHistoryEntry,
+  ChestType,
   DailyQuest,
+  DungeonState,
   GameState,
+  InventoryItem,
+  KnowledgeGraph,
   Notification,
   QuizQuestion,
+  RealLifeQuest,
+  SeasonState,
+  TopicRegistryEntry,
 } from '@/types'
 import { ACHIEVEMENTS } from '@/data/achievements'
 import { createInitialGameState } from '@/data/defaultState'
@@ -26,6 +37,16 @@ import {
   getTitleForLevel,
   getXpForLevel,
 } from '@/utils/xp'
+import {
+  createDungeonState,
+  createInventoryItem,
+  createSeasonEntry,
+  preloadRealLifeQuests,
+  rollSpinReward,
+  chestRewardForType,
+} from '@/utils/gameHelpers'
+import { createFingerprint } from '@/utils/aiHelpers'
+import { generateKnowledgeConcept, isGeminiConfigured, testGeminiConnection } from '@/services/geminiService'
 
 type Action =
   | { type: 'SET_STATE'; payload: GameState }
@@ -34,6 +55,20 @@ type Action =
   | { type: 'LEARN_CARD'; payload: { cardId: string; category: Category; xp: number } }
   | { type: 'SAVE_CARD'; payload: string }
   | { type: 'LIKE_CARD'; payload: string }
+  | { type: 'ADD_ITEM'; payload: InventoryItem }
+  | { type: 'TOGGLE_FAVORITE_ITEM'; payload: string }
+  | { type: 'UNLOCK_COLLECTION_CARD'; payload: string }
+  | { type: 'UNLOCK_PET'; payload: string }
+  | { type: 'SET_ACTIVE_PET'; payload: string }
+  | { type: 'UPDATE_PET_XP'; payload: { petId: string; amount: number } }
+  | { type: 'SET_CURRENT_DUNGEON'; payload: DungeonState }
+  | { type: 'COMPLETE_DUNGEON'; payload: { result: 'victory' | 'defeat'; xp: number; gold: number; itemIds: string[]; date: string; theme: string } }
+  | { type: 'COMPLETE_DUNGEON_ROOM'; payload: string }
+  | { type: 'ADVANCE_BOSS_QUESTION'; payload: { encounter: 'miniBoss' | 'finalBoss'; correct: boolean } }
+  | { type: 'SET_LAST_SPIN_DATE'; payload: string }
+  | { type: 'ADD_CHEST_HISTORY'; payload: ChestHistoryEntry }
+  | { type: 'COMPLETE_REAL_LIFE_QUEST'; payload: string }
+  | { type: 'UPDATE_SEASON'; payload: SeasonState }
   | { type: 'ANSWER_QUIZ'; payload: { correct: boolean; xp: number } }
   | { type: 'COMPLETE_QUEST'; payload: string }
   | { type: 'UNLOCK_SKILL'; payload: string }
@@ -41,6 +76,12 @@ type Action =
   | { type: 'UPDATE_SETTINGS'; payload: Partial<GameState['settings']> }
   | { type: 'UPDATE_PLAYER'; payload: Partial<GameState['player']> }
   | { type: 'SET_FEED_INDEX'; payload: number }
+  | { type: 'UPDATE_AI_SETTINGS'; payload: Partial<AISettings> }
+  | { type: 'SET_KNOWLEDGE_GRAPH'; payload: KnowledgeGraph }
+  | { type: 'ADD_TOPIC_REGISTRY_ENTRY'; payload: TopicRegistryEntry }
+  | { type: 'ADD_AI_CACHE_ENTRY'; payload: AICacheEntry }
+  | { type: 'CLEAR_AI_CACHE' }
+  | { type: 'UPDATE_AI_ANALYTICS'; payload: Partial<AIAnalytics> }
   | { type: 'RESET_PROGRESS' }
 
 interface GameContextValue {
@@ -52,10 +93,25 @@ interface GameContextValue {
   learnCard: (cardId: string, category: Category, xp: number) => void
   saveCard: (cardId: string) => void
   likeCard: (cardId: string) => void
+  addItem: (itemId: string, source: string) => void
+  toggleFavoriteItem: (itemId: string) => void
+  unlockCollectionCard: (cardId: string) => void
+  adoptPet: (petId: string) => void
+  setActivePet: (petId: string) => void
+  completeRealLifeQuest: (questId: string) => void
+  startDungeon: () => void
+  completeDungeon: (result: 'victory' | 'defeat') => void
+  openChest: (type: ChestType) => void
+  spinWheel: () => void
+  completeDungeonRoom: (roomId: string) => void
+  advanceBossQuestion: (encounter: 'miniBoss' | 'finalBoss', correct: boolean) => void
   answerQuiz: (question: QuizQuestion, selectedIndex: number) => boolean
   unlockSkillNode: (nodeId: string) => boolean
   defeatBoss: (bossId: string, xp: number, gold: number, achievementId: string) => void
   updateSettings: (settings: Partial<GameState['settings']>) => void
+  updateAISettings: (settings: Partial<AISettings>) => void
+  testAIConnection: () => Promise<boolean>
+  clearAICache: () => void
   updatePlayer: (player: Partial<GameState['player']>) => void
   setFeedIndex: (index: number) => void
   resetProgress: () => void
@@ -76,6 +132,68 @@ function ensureDailyQuests(state: GameState): GameState {
     return { ...state, dailyQuests: generateDailyQuests(), questsDate: today }
   }
   return state
+}
+
+function ensureDungeon(state: GameState): GameState {
+  const today = getTodayString()
+  if (state.currentDungeon?.generatedDate !== today || state.currentDungeon?.completed) {
+    return { ...state, currentDungeon: createDungeonState() }
+  }
+  return state
+}
+
+function ensureRealLifeQuests(state: GameState): GameState {
+  const today = getTodayString()
+  if (state.realLifeQuests.length === 0 || state.realLifeQuests[0].createdDate !== today) {
+    return { ...state, realLifeQuests: preloadRealLifeQuests() }
+  }
+  return state
+}
+
+function ensureSeasonState(state: GameState): GameState {
+  const today = getTodayString()
+  const currentSeason = state.seasonState.seasons.find((season) => season.id === state.seasonState.currentSeasonId)
+  if (!currentSeason || currentSeason.endDate < today) {
+    const archivedSeasons = state.seasonState.seasons.map((season) =>
+      season.id === state.seasonState.currentSeasonId ? { ...season, archived: true } : season
+    )
+    const nextSeason = createSeasonEntry(today)
+    return {
+      ...state,
+      seasonState: {
+        currentSeasonId: nextSeason.id,
+        seasons: [nextSeason, ...archivedSeasons],
+      },
+    }
+  }
+  return state
+}
+
+function ensureAIEngineState(state: GameState): GameState {
+  return {
+    ...state,
+    knowledgeGraph: state.knowledgeGraph ?? { nodes: [] },
+    topicRegistry: state.topicRegistry ?? [],
+    conceptMastery: state.conceptMastery ?? {},
+    aiCache: state.aiCache ?? [],
+    aiAnalytics: state.aiAnalytics ?? {
+      generatedCards: 0,
+      generatedQuizzes: 0,
+      generatedDungeons: 0,
+      generatedBosses: 0,
+      masteredConcepts: 0,
+      apiCalls: 0,
+      cacheHits: 0,
+      cacheMisses: 0,
+    },
+    aiSettings: state.aiSettings ?? {
+      enabled: true,
+      apiKeyOverride: '',
+      cacheEnabled: true,
+      connectionTested: false,
+      lastConnectionStatus: 'Not tested',
+    },
+  }
 }
 
 function updateStreak(state: GameState): GameState {
@@ -152,6 +270,17 @@ function checkAndUnlockAchievements(state: GameState): { state: GameState; newAc
     { id: 'boss-ai', met: state.defeatedBossIds.includes('ai-overlord') },
     { id: 'boss-business', met: state.defeatedBossIds.includes('business-king') },
     { id: 'all-bosses', met: state.defeatedBossIds.length >= 5 },
+    { id: 'loot-10', met: state.inventory.length >= 10 },
+    { id: 'loot-50', met: state.inventory.length >= 50 },
+    { id: 'collection-10', met: state.unlockedCollectionIds.length >= 10 },
+    { id: 'collection-25', met: state.unlockedCollectionIds.length >= 25 },
+    { id: 'collection-50', met: state.unlockedCollectionIds.length >= 50 },
+    { id: 'pets-5', met: state.ownedPets.filter((pet) => pet.unlocked).length >= 5 },
+    { id: 'pets-15', met: state.ownedPets.filter((pet) => pet.unlocked).length >= 15 },
+    { id: 'dungeons-1', met: state.dungeonHistory.filter((entry) => entry.result === 'victory').length >= 1 },
+    { id: 'dungeons-10', met: state.dungeonHistory.filter((entry) => entry.result === 'victory').length >= 10 },
+    { id: 'season-1', met: state.seasonState.seasons.some((season) => season.xpEarned >= 1000) },
+    { id: 'season-gold-500', met: state.seasonState.seasons.some((season) => season.goldEarned >= 500) },
     { id: 'gold-500', met: player.gold >= 500 },
     { id: 'gold-1000', met: player.gold >= 1000 },
     { id: 'skill-5', met: state.unlockedSkillNodeIds.length >= 5 },
@@ -234,17 +363,43 @@ function gameReducer(state: GameState, action: Action): GameState {
       return createInitialGameState()
     case 'UPDATE_SETTINGS':
       return { ...state, settings: { ...state.settings, ...action.payload } }
+    case 'UPDATE_AI_SETTINGS':
+      return { ...state, aiSettings: { ...state.aiSettings, ...action.payload } }
+    case 'SET_KNOWLEDGE_GRAPH':
+      return { ...state, knowledgeGraph: action.payload }
+    case 'ADD_TOPIC_REGISTRY_ENTRY':
+      return { ...state, topicRegistry: [...state.topicRegistry, action.payload] }
+    case 'ADD_AI_CACHE_ENTRY':
+      return { ...state, aiCache: [...state.aiCache, action.payload] }
+    case 'CLEAR_AI_CACHE':
+      return { ...state, aiCache: [] }
+    case 'UPDATE_AI_ANALYTICS':
+      return { ...state, aiAnalytics: { ...state.aiAnalytics, ...action.payload } }
     case 'UPDATE_PLAYER':
       return { ...state, player: { ...state.player, ...action.payload } }
     case 'SET_FEED_INDEX':
       return { ...state, feedIndex: action.payload }
-    case 'ADD_GOLD':
-      return { ...state, player: { ...state.player, gold: state.player.gold + action.payload } }
+    case 'ADD_GOLD': {
+      const updatedSeasons = state.seasonState.seasons.map((season) =>
+        season.id === state.seasonState.currentSeasonId ? { ...season, goldEarned: season.goldEarned + action.payload } : season
+      )
+      return {
+        ...state,
+        player: { ...state.player, gold: state.player.gold + action.payload },
+        seasonState: { ...state.seasonState, seasons: updatedSeasons },
+      }
+    }
     case 'ADD_XP': {
+      const updatedSeasons = state.seasonState.seasons.map((season) =>
+        season.id === state.seasonState.currentSeasonId
+          ? { ...season, xpEarned: season.xpEarned + action.payload.amount }
+          : season
+      )
       let newState = updateStreak({
         ...state,
         player: { ...state.player, xp: state.player.xp + action.payload.amount },
         totalXpEarned: state.totalXpEarned + action.payload.amount,
+        seasonState: { ...state.seasonState, seasons: updatedSeasons },
       })
       while (newState.player.xp >= getTotalXpNeeded(newState.player.level)) {
         newState = levelUp(newState)
@@ -268,6 +423,108 @@ function gameReducer(state: GameState, action: Action): GameState {
     case 'SAVE_CARD': {
       if (state.savedCardIds.includes(action.payload)) return state
       return { ...state, savedCardIds: [...state.savedCardIds, action.payload] }
+    }
+    case 'ADD_ITEM': {
+      return {
+        ...state,
+        inventory: [...state.inventory, action.payload],
+        recentLoot: [action.payload, ...state.recentLoot].slice(0, 10),
+      }
+    }
+    case 'TOGGLE_FAVORITE_ITEM': {
+      return {
+        ...state,
+        inventory: state.inventory.map((item) =>
+          item.id === action.payload ? { ...item, favorite: !item.favorite } : item
+        ),
+      }
+    }
+    case 'UNLOCK_COLLECTION_CARD': {
+      if (state.unlockedCollectionIds.includes(action.payload)) return state
+      return { ...state, unlockedCollectionIds: [...state.unlockedCollectionIds, action.payload] }
+    }
+    case 'UNLOCK_PET': {
+      if (state.ownedPets.some((pet) => pet.id === action.payload)) return state
+      return { ...state, ownedPets: [...state.ownedPets, { id: action.payload, level: 1, xp: 0, unlocked: true, favorite: false }] }
+    }
+    case 'SET_ACTIVE_PET': {
+      return { ...state, activePetId: action.payload }
+    }
+    case 'UPDATE_PET_XP': {
+      return {
+        ...state,
+        ownedPets: state.ownedPets.map((pet) =>
+          pet.id === action.payload.petId
+            ? {
+                ...pet,
+                xp: pet.xp + action.payload.amount,
+                level: Math.min(10, pet.level + Math.floor((pet.xp + action.payload.amount) / 100)),
+              }
+            : pet
+        ),
+      }
+    }
+    case 'SET_CURRENT_DUNGEON': {
+      return { ...state, currentDungeon: action.payload }
+    }
+    case 'COMPLETE_DUNGEON': {
+      const historyEntry = {
+        date: action.payload.date,
+        theme: action.payload.theme,
+        result: action.payload.result,
+        xp: action.payload.xp,
+        gold: action.payload.gold,
+        itemIds: action.payload.itemIds,
+      }
+      return {
+        ...state,
+        currentDungeon: { ...state.currentDungeon, completed: action.payload.result === 'victory' },
+        dungeonHistory: [historyEntry, ...state.dungeonHistory].slice(0, 12),
+      }
+    }
+    case 'COMPLETE_DUNGEON_ROOM': {
+      return {
+        ...state,
+        currentDungeon: {
+          ...state.currentDungeon,
+          rooms: state.currentDungeon.rooms.map((room) =>
+            room.id === action.payload ? { ...room, completed: true } : room
+          ),
+        },
+      }
+    }
+    case 'ADVANCE_BOSS_QUESTION': {
+      const encounter = state.currentDungeon[action.payload.encounter]
+      const nextIndex = encounter.currentQuestionIndex + 1
+      const completed = nextIndex >= encounter.questions.length
+      return {
+        ...state,
+        currentDungeon: {
+          ...state.currentDungeon,
+          [action.payload.encounter]: {
+            ...encounter,
+            currentQuestionIndex: nextIndex,
+            completed,
+          },
+        },
+      }
+    }
+    case 'SET_LAST_SPIN_DATE': {
+      return { ...state, lastSpinDate: action.payload }
+    }
+    case 'ADD_CHEST_HISTORY': {
+      return { ...state, chestHistory: [action.payload, ...state.chestHistory].slice(0, 12) }
+    }
+    case 'COMPLETE_REAL_LIFE_QUEST': {
+      return {
+        ...state,
+        realLifeQuests: state.realLifeQuests.map((quest) =>
+          quest.id === action.payload ? { ...quest, completed: true } : quest
+        ),
+      }
+    }
+    case 'UPDATE_SEASON': {
+      return { ...state, seasonState: action.payload }
     }
     case 'LIKE_CARD': {
       if (state.likedCardIds.includes(action.payload)) {
@@ -332,7 +589,7 @@ function gameReducer(state: GameState, action: Action): GameState {
 function loadInitialState(): GameState {
   const saved = loadGameState()
   const state = saved ?? createInitialGameState()
-  return ensureDailyQuests(state)
+  return ensureSeasonState(ensureRealLifeQuests(ensureDungeon(ensureDailyQuests(ensureAIEngineState(state)))))
 }
 
 export function GameProvider({ children }: { children: ReactNode }) {
@@ -346,6 +603,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
   )
   const prevLevel = useRef(state.player.level)
   const notifId = useRef(0)
+  const stateRef = useRef(state)
+
+  useEffect(() => {
+    stateRef.current = state
+  }, [state])
 
   const addNotification = useCallback((n: Omit<Notification, 'id'>) => {
     notifId.current += 1
@@ -368,7 +630,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, [state.player.level, addNotification])
 
   const checkAchievements = useCallback(() => {
-    const { state: newState, newAchievements } = checkAndUnlockAchievements(state)
+    const currentState = stateRef.current
+    const { state: newState, newAchievements } = checkAndUnlockAchievements(currentState)
     if (newAchievements.length > 0) {
       dispatch({ type: 'SET_STATE', payload: newState })
       for (const id of newAchievements) {
@@ -383,7 +646,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         }
       }
     }
-  }, [state, addNotification])
+  }, [addNotification])
 
   const addXp = useCallback((amount: number, source?: string) => {
     dispatch({ type: 'ADD_XP', payload: { amount, source } })
@@ -397,7 +660,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, [addNotification])
 
   const updateQuestProgress = useCallback((type: DailyQuest['type'], amount = 1) => {
-    const dailyQuests = state.dailyQuests.map((q) => {
+    const currentState = stateRef.current
+    const dailyQuests = currentState.dailyQuests.map((q) => {
       if (q.type !== type || q.completed) return q
       const progress = type === 'earn_xp' ? q.progress + amount : q.progress + 1
       if (progress >= q.target) {
@@ -407,8 +671,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       }
       return { ...q, progress }
     })
-    dispatch({ type: 'SET_STATE', payload: { ...state, dailyQuests } })
-  }, [state, addNotification])
+    dispatch({ type: 'SET_STATE', payload: { ...currentState, dailyQuests } })
+  }, [addNotification])
 
   const learnCard = useCallback((cardId: string, category: Category, xp: number) => {
     dispatch({ type: 'LEARN_CARD', payload: { cardId, category, xp } })
@@ -433,6 +697,182 @@ export function GameProvider({ children }: { children: ReactNode }) {
     return correct
   }, [addNotification, updateQuestProgress, checkAchievements])
 
+  const addItem = useCallback((itemId: string, source: string) => {
+    const item = createInventoryItem(itemId, source)
+    dispatch({ type: 'ADD_ITEM', payload: item })
+    addNotification({ type: 'gold', title: 'Loot Found!', message: `${item.icon} ${item.name} added to inventory`, amount: item.value })
+    setTimeout(checkAchievements, 50)
+  }, [addNotification, checkAchievements])
+
+  const toggleFavoriteItem = useCallback((itemId: string) => {
+    dispatch({ type: 'TOGGLE_FAVORITE_ITEM', payload: itemId })
+  }, [])
+
+  const unlockCollectionCard = useCallback((cardId: string) => {
+    dispatch({ type: 'UNLOCK_COLLECTION_CARD', payload: cardId })
+    addNotification({ type: 'xp', title: 'Collection Unlocked', message: 'A new historical card has joined your archive.' })
+    setTimeout(checkAchievements, 50)
+  }, [addNotification, checkAchievements])
+
+  const adoptPet = useCallback((petId: string) => {
+    dispatch({ type: 'UNLOCK_PET', payload: petId })
+    addNotification({ type: 'xp', title: 'Pet Adopted', message: 'A new companion has joined your adventure.' })
+    setTimeout(checkAchievements, 50)
+  }, [addNotification, checkAchievements])
+
+  const setActivePet = useCallback((petId: string) => {
+    dispatch({ type: 'SET_ACTIVE_PET', payload: petId })
+  }, [])
+
+  const completeRealLifeQuest = useCallback((questId: string) => {
+    const quest = state.realLifeQuests.find((q) => q.id === questId)
+    if (!quest || quest.completed) return
+    dispatch({ type: 'COMPLETE_REAL_LIFE_QUEST', payload: questId })
+    addXp(quest.xpReward, 'Real-life Quest')
+    addGold(quest.goldReward)
+    dispatch({ type: 'UPDATE_PLAYER', payload: { skillPoints: state.player.skillPoints + quest.skillPointReward } })
+    addNotification({ type: 'achievement', title: 'Quest Complete', message: quest.title, amount: quest.xpReward })
+    setTimeout(checkAchievements, 50)
+  }, [state.realLifeQuests, state.player.skillPoints, addXp, addGold, addNotification, checkAchievements])
+
+  const startDungeon = useCallback(() => {
+    dispatch({ type: 'SET_CURRENT_DUNGEON', payload: createDungeonState() })
+  }, [])
+
+  const completeDungeon = useCallback((result: 'victory' | 'defeat') => {
+    const dungeon = state.currentDungeon
+    if (!dungeon) return
+    dispatch({ type: 'COMPLETE_DUNGEON', payload: { result, xp: dungeon.rewards.xp, gold: dungeon.rewards.gold, itemIds: dungeon.rewards.itemIds, date: getTodayString(), theme: dungeon.theme } })
+    if (result === 'victory') {
+      addXp(dungeon.rewards.xp, 'Dungeon Victory')
+      addGold(dungeon.rewards.gold)
+      dungeon.rewards.itemIds.forEach((itemId) => addItem(itemId, 'Dungeon Reward'))
+      addNotification({ type: 'achievement', title: 'Dungeon Cleared', message: `Completed ${dungeon.theme}` })
+    } else {
+      addNotification({ type: 'quest', title: 'Dungeon Defeated', message: `Recover and try again in ${dungeon.theme}` })
+    }
+    setTimeout(checkAchievements, 50)
+  }, [state.currentDungeon, addXp, addGold, addItem, addNotification, checkAchievements])
+
+  const spinWheel = useCallback(() => {
+    const today = getTodayString()
+    if (state.lastSpinDate === today) {
+      addNotification({ type: 'quest', title: 'Spin Locked', message: 'You already spun the wheel today.' })
+      return
+    }
+    const reward = rollSpinReward()
+    dispatch({ type: 'SET_LAST_SPIN_DATE', payload: today })
+    if (reward.type === 'XP' && reward.amount) {
+      addXp(reward.amount, 'Spin Wheel')
+    }
+    if (reward.type === 'Gold' && reward.amount) {
+      addGold(reward.amount)
+    }
+    if ((reward.type === 'Rare Item' || reward.type === 'Epic Item') && reward.itemId) {
+      addItem(reward.itemId, 'Spin Reward')
+    }
+    if (reward.type === 'Bonus Quest') {
+      const bonusQuest: RealLifeQuest = {
+        id: `spin-bonus-${Date.now()}`,
+        title: 'Wheel Bonus Quest',
+        description: 'A special challenge unlocked by the spin wheel.',
+        xpReward: 80,
+        goldReward: 30,
+        skillPointReward: 1,
+        completed: false,
+        createdDate: today,
+        type: 'bonus',
+      }
+      dispatch({ type: 'SET_STATE', payload: { ...state, realLifeQuests: [bonusQuest, ...state.realLifeQuests] } })
+    }
+    if (reward.type === 'Skill Point' && reward.amount) {
+      dispatch({ type: 'UPDATE_PLAYER', payload: { skillPoints: state.player.skillPoints + reward.amount } })
+    }
+    addNotification({ type: 'gold', title: 'Spin Reward', message: reward.description, amount: reward.amount })
+    setTimeout(checkAchievements, 50)
+  }, [state.lastSpinDate, state.player.skillPoints, state.realLifeQuests, state, addXp, addGold, addItem, addNotification, checkAchievements])
+
+  const openChest = useCallback((type: ChestType) => {
+    const rewards = chestRewardForType(type)
+    const entry: ChestHistoryEntry = {
+      id: `${type}-${Date.now()}`,
+      type,
+      openedDate: getTodayString(),
+      rewards: { xp: rewards.xp, gold: rewards.gold, itemIds: rewards.itemIds },
+    }
+    dispatch({ type: 'ADD_CHEST_HISTORY', payload: entry })
+    addXp(rewards.xp, `${type} Opened`)
+    addGold(rewards.gold)
+    rewards.itemIds.forEach((itemId) => addItem(itemId, `${type} Reward`))
+    addNotification({ type: 'xp', title: `${type} Opened`, message: 'Treasures spill out of the chest!', amount: rewards.gold })
+    setTimeout(checkAchievements, 50)
+  }, [addXp, addGold, addItem, addNotification, checkAchievements])
+
+  const completeDungeonRoom = useCallback((roomId: string) => {
+    dispatch({ type: 'COMPLETE_DUNGEON_ROOM', payload: roomId })
+    addNotification({ type: 'gold', title: 'Room Cleared', message: 'You completed a learning room.' })
+  }, [addNotification])
+
+  const advanceBossQuestion = useCallback((encounter: 'miniBoss' | 'finalBoss', correct: boolean) => {
+    dispatch({ type: 'ADVANCE_BOSS_QUESTION', payload: { encounter, correct } })
+    if (correct) addNotification({ type: 'xp', title: 'Boss Question', message: 'Correct answer! Continue the fight.' })
+    else addNotification({ type: 'quest', title: 'Boss Question', message: 'That answer missed. Try the next one.' })
+  }, [addNotification])
+
+  const aiBootstrapped = useRef(false)
+
+  const updateAISettings = useCallback((payload: Partial<AISettings>) => {
+    dispatch({ type: 'UPDATE_AI_SETTINGS', payload })
+  }, [])
+
+  const clearAICache = useCallback(() => {
+    dispatch({ type: 'CLEAR_AI_CACHE' })
+    addNotification({ type: 'quest', title: 'AI Cache Cleared', message: 'Generated AI content cache has been reset.' })
+  }, [addNotification])
+
+  const testAIConnection = useCallback(async (): Promise<boolean> => {
+    const configured = isGeminiConfigured(state.aiSettings.apiKeyOverride)
+    if (!configured) {
+      dispatch({ type: 'UPDATE_AI_SETTINGS', payload: { connectionTested: false, lastConnectionStatus: 'API key missing' } })
+      return false
+    }
+    const alive = await testGeminiConnection(state.aiSettings.apiKeyOverride)
+    dispatch({ type: 'UPDATE_AI_SETTINGS', payload: { connectionTested: true, lastConnectionStatus: alive ? 'Connection successful' : 'Connection failed' } })
+    return alive
+  }, [state.aiSettings.apiKeyOverride])
+
+  const bootstrapKnowledgeGraph = useCallback(async () => {
+    if (!state.aiSettings.enabled || aiBootstrapped.current) return
+    aiBootstrapped.current = true
+
+    if (state.knowledgeGraph.nodes.length > 0) return
+
+    const seedConcept = 'Adaptive learning systems'
+    const generatedConcept = await generateKnowledgeConcept(seedConcept, 'AI', 'medium', state.aiSettings.apiKeyOverride)
+    dispatch({ type: 'SET_KNOWLEDGE_GRAPH', payload: { nodes: [generatedConcept] } })
+    dispatch({ type: 'ADD_TOPIC_REGISTRY_ENTRY', payload: {
+      id: generatedConcept.id,
+      title: generatedConcept.title,
+      category: generatedConcept.category,
+      learned: false,
+      generated: true,
+      completed: false,
+      active: true,
+    } })
+    dispatch({ type: 'ADD_AI_CACHE_ENTRY', payload: {
+      id: createFingerprint(`${generatedConcept.id}:${generatedConcept.title}`),
+      fingerprint: createFingerprint(`${generatedConcept.id}:${generatedConcept.title}`),
+      type: 'topic',
+      createdAt: new Date().toISOString(),
+      metadata: { source: 'bootstrap', title: generatedConcept.title },
+    } })
+    dispatch({ type: 'UPDATE_AI_ANALYTICS', payload: { apiCalls: state.aiAnalytics.apiCalls + 1, generatedCards: state.aiAnalytics.generatedCards + 1 } })
+  }, [state.aiSettings.enabled, state.aiSettings.apiKeyOverride, state.aiAnalytics.apiCalls, state.aiAnalytics.generatedCards, state.knowledgeGraph.nodes.length])
+
+  useEffect(() => {
+    void bootstrapKnowledgeGraph()
+  }, [bootstrapKnowledgeGraph])
+
   const value = useMemo<GameContextValue>(() => ({
     state,
     notifications,
@@ -442,6 +882,18 @@ export function GameProvider({ children }: { children: ReactNode }) {
     learnCard,
     saveCard: (id) => dispatch({ type: 'SAVE_CARD', payload: id }),
     likeCard: (id) => dispatch({ type: 'LIKE_CARD', payload: id }),
+    addItem,
+    toggleFavoriteItem,
+    unlockCollectionCard,
+    adoptPet,
+    setActivePet,
+    completeRealLifeQuest,
+    startDungeon,
+    completeDungeon,
+    completeDungeonRoom,
+    advanceBossQuestion,
+    spinWheel,
+    openChest,
     answerQuiz,
     unlockSkillNode: (nodeId) => {
       dispatch({ type: 'UNLOCK_SKILL', payload: nodeId })
@@ -454,6 +906,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setTimeout(checkAchievements, 100)
     },
     updateSettings: (s) => dispatch({ type: 'UPDATE_SETTINGS', payload: s }),
+    updateAISettings,
+    testAIConnection,
+    clearAICache,
     updatePlayer: (p) => dispatch({ type: 'UPDATE_PLAYER', payload: p }),
     setFeedIndex: (i) => dispatch({ type: 'SET_FEED_INDEX', payload: i }),
     resetProgress: () => dispatch({ type: 'RESET_PROGRESS' }),
@@ -464,7 +919,31 @@ export function GameProvider({ children }: { children: ReactNode }) {
     shouldShowQuiz: () => state.cardsLearnedSinceQuiz >= 5,
     resetQuizCounter: () => dispatch({ type: 'SET_STATE', payload: { ...state, cardsLearnedSinceQuiz: 0 } }),
     checkAchievements,
-  }), [state, notifications, addXp, addGold, learnCard, answerQuiz, checkAchievements, updateQuestProgress, addNotification])
+  }), [
+    state,
+    notifications,
+    addXp,
+    addGold,
+    learnCard,
+    answerQuiz,
+    addItem,
+    toggleFavoriteItem,
+    unlockCollectionCard,
+    adoptPet,
+    setActivePet,
+    completeRealLifeQuest,
+    startDungeon,
+    completeDungeon,
+    completeDungeonRoom,
+    advanceBossQuestion,
+    spinWheel,
+    openChest,
+    checkAchievements,
+    updateQuestProgress,
+    addNotification,
+    testAIConnection,
+    clearAICache,
+  ])
 
   useEffect(() => {
     if (state.player.streak > 0) {

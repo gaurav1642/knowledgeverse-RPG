@@ -1,0 +1,518 @@
+[
+  {
+    "id": "card-01",
+    "name": "Albert Einstein",
+    "category": "Scientists",
+    "biography": "Developed the theory of relativity and transformed physics.",
+    "achievements": [
+      "Legacy of Albert Einstein",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+5% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-02",
+    "name": "Nikola Tesla",
+    "category": "Inventors",
+    "biography": "Pioneered alternating current and visionary electrical inventions.",
+    "achievements": [
+      "Legacy of Nikola Tesla",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+7% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-03",
+    "name": "Isaac Newton",
+    "category": "Philosophers",
+    "biography": "Formulated gravity and the laws of motion.",
+    "achievements": [
+      "Legacy of Isaac Newton",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+9% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-04",
+    "name": "Leonardo da Vinci",
+    "category": "Entrepreneurs",
+    "biography": "Renaissance polymath across art, science, and engineering.",
+    "achievements": [
+      "Legacy of Leonardo da Vinci",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+11% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-05",
+    "name": "Alan Turing",
+    "category": "Historical Figures",
+    "biography": "Father of computer science and codebreaking genius.",
+    "achievements": [
+      "Legacy of Alan Turing",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+13% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-06",
+    "name": "Aristotle",
+    "category": "Scientists",
+    "biography": "Ancient philosopher who shaped logic and natural science.",
+    "achievements": [
+      "Legacy of Aristotle",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+5% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-07",
+    "name": "Sun Tzu",
+    "category": "Inventors",
+    "biography": "Authored The Art of War and strategic mastery.",
+    "achievements": [
+      "Legacy of Sun Tzu",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+7% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-08",
+    "name": "Marie Curie",
+    "category": "Philosophers",
+    "biography": "Pioneered radioactivity research and Nobel laureate.",
+    "achievements": [
+      "Legacy of Marie Curie",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+9% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-09",
+    "name": "Ada Lovelace",
+    "category": "Entrepreneurs",
+    "biography": "First computer programmer and visionary mathematician.",
+    "achievements": [
+      "Legacy of Ada Lovelace",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+11% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-10",
+    "name": "Galileo Galilei",
+    "category": "Historical Figures",
+    "biography": "Astronomical pioneer who championed heliocentrism.",
+    "achievements": [
+      "Legacy of Galileo Galilei",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+13% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-11",
+    "name": "Mahatma Gandhi",
+    "category": "Scientists",
+    "biography": "Led nonviolent movement for independence and justice.",
+    "achievements": [
+      "Legacy of Mahatma Gandhi",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+5% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-12",
+    "name": "Nelson Mandela",
+    "category": "Inventors",
+    "biography": "Freedom leader and symbol of reconciliation.",
+    "achievements": [
+      "Legacy of Nelson Mandela",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+7% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-13",
+    "name": "Steve Jobs",
+    "category": "Philosophers",
+    "biography": "Innovator behind modern personal computing and design.",
+    "achievements": [
+      "Legacy of Steve Jobs",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+9% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-14",
+    "name": "Cleopatra",
+    "category": "Entrepreneurs",
+    "biography": "Iconic ruler and master of diplomacy.",
+    "achievements": [
+      "Legacy of Cleopatra",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+11% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-15",
+    "name": "Socrates",
+    "category": "Historical Figures",
+    "biography": "Classical thinker and father of Western philosophy.",
+    "achievements": [
+      "Legacy of Socrates",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+13% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-16",
+    "name": "Thomas Edison",
+    "category": "Scientists",
+    "biography": "Invented the light bulb and transformed everyday life.",
+    "achievements": [
+      "Legacy of Thomas Edison",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+5% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-17",
+    "name": "Walt Disney",
+    "category": "Inventors",
+    "biography": "Dreamer who built stories and entertainment worlds.",
+    "achievements": [
+      "Legacy of Walt Disney",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+7% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-18",
+    "name": "Jane Goodall",
+    "category": "Philosophers",
+    "biography": "Leading primatologist and conservation voice.",
+    "achievements": [
+      "Legacy of Jane Goodall",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+9% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-19",
+    "name": "Alexander Hamilton",
+    "category": "Entrepreneurs",
+    "biography": "Founding father and architect of modern finance.",
+    "achievements": [
+      "Legacy of Alexander Hamilton",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+11% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-20",
+    "name": "Florence Nightingale",
+    "category": "Historical Figures",
+    "biography": "Modern nursing pioneer and healthcare reformer.",
+    "achievements": [
+      "Legacy of Florence Nightingale",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+13% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-21",
+    "name": "Charles Darwin",
+    "category": "Scientists",
+    "biography": "Revolutionized biology with evolution by natural selection.",
+    "achievements": [
+      "Legacy of Charles Darwin",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+5% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-22",
+    "name": "Katherine Johnson",
+    "category": "Inventors",
+    "biography": "NASA mathematician who guided space missions.",
+    "achievements": [
+      "Legacy of Katherine Johnson",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+7% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-23",
+    "name": "Mozart",
+    "category": "Philosophers",
+    "biography": "Musical prodigy who changed classical composition.",
+    "achievements": [
+      "Legacy of Mozart",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+9% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-24",
+    "name": "Amelia Earhart",
+    "category": "Entrepreneurs",
+    "biography": "Aviation pioneer and trailblazing explorer.",
+    "achievements": [
+      "Legacy of Amelia Earhart",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+11% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-25",
+    "name": "Rosa Parks",
+    "category": "Historical Figures",
+    "biography": "Civil rights icon whose courage ignited change.",
+    "achievements": [
+      "Legacy of Rosa Parks",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+13% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-26",
+    "name": "Benjamin Franklin",
+    "category": "Scientists",
+    "biography": "Inventor, diplomat, and founding polymath.",
+    "achievements": [
+      "Legacy of Benjamin Franklin",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+5% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-27",
+    "name": "Wangari Maathai",
+    "category": "Inventors",
+    "biography": "Environmental activist and Nobel laureate.",
+    "achievements": [
+      "Legacy of Wangari Maathai",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+7% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-28",
+    "name": "Marcus Aurelius",
+    "category": "Philosophers",
+    "biography": "Stoic philosopher and Roman emperor.",
+    "achievements": [
+      "Legacy of Marcus Aurelius",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+9% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-29",
+    "name": "Catherine the Great",
+    "category": "Entrepreneurs",
+    "biography": "Strategic leader and cultural patron.",
+    "achievements": [
+      "Legacy of Catherine the Great",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+11% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-30",
+    "name": "Blaise Pascal",
+    "category": "Historical Figures",
+    "biography": "Mathematician, physicist, and philosopher.",
+    "achievements": [
+      "Legacy of Blaise Pascal",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+13% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-31",
+    "name": "Grace Hopper",
+    "category": "Scientists",
+    "biography": "Computer pioneer and admiral of code.",
+    "achievements": [
+      "Legacy of Grace Hopper",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+5% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-32",
+    "name": "Elizabeth I",
+    "category": "Inventors",
+    "biography": "Queen who shaped an era of exploration and culture.",
+    "achievements": [
+      "Legacy of Elizabeth I",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+7% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-33",
+    "name": "Confucius",
+    "category": "Philosophers",
+    "biography": "Wisdom teacher and moral philosopher.",
+    "achievements": [
+      "Legacy of Confucius",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+9% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-34",
+    "name": "Galileo Galilei",
+    "category": "Entrepreneurs",
+    "biography": "Astronomer who broadened our view of the cosmos.",
+    "achievements": [
+      "Legacy of Galileo Galilei",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+11% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-35",
+    "name": "Ada Lovelace",
+    "category": "Historical Figures",
+    "biography": "Mathematician who envisioned computing machines.",
+    "achievements": [
+      "Legacy of Ada Lovelace",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+13% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-36",
+    "name": "Leonardo da Vinci",
+    "category": "Scientists",
+    "biography": "Inventor, artist, and curious mind of the Renaissance.",
+    "achievements": [
+      "Legacy of Leonardo da Vinci",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+5% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-37",
+    "name": "Marie Curie",
+    "category": "Inventors",
+    "biography": "Trailblazing scientist in physics and chemistry.",
+    "achievements": [
+      "Legacy of Marie Curie",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+7% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-38",
+    "name": "Albert Einstein",
+    "category": "Philosophers",
+    "biography": "Icon of imagination and discovery.",
+    "achievements": [
+      "Legacy of Albert Einstein",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+9% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-39",
+    "name": "Nelson Mandela",
+    "category": "Entrepreneurs",
+    "biography": "Champion of freedom and unity.",
+    "achievements": [
+      "Legacy of Nelson Mandela",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+11% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-40",
+    "name": "Isaac Newton",
+    "category": "Historical Figures",
+    "biography": "Bringer of gravity and mathematical clarity.",
+    "achievements": [
+      "Legacy of Isaac Newton",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+13% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-41",
+    "name": "Thomas Edison",
+    "category": "Scientists",
+    "biography": "Practical genius behind modern technology.",
+    "achievements": [
+      "Legacy of Thomas Edison",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+5% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-42",
+    "name": "Rosa Parks",
+    "category": "Inventors",
+    "biography": "Agent of change and lasting inspiration.",
+    "achievements": [
+      "Legacy of Rosa Parks",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+7% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  },
+  {
+    "id": "card-43",
+    "name": "Aristotle",
+    "category": "Philosophers",
+    "biography": "Philosopher of reason and classification.",
+    "achievements": [
+      "Legacy of Aristotle",
+      "Wisdom unlocked"
+    ],
+    "knowledgeBonus": "+9% learning speed",
+    "portrait": "\ud83d\uddbc\ufe0f"
+  }
+]

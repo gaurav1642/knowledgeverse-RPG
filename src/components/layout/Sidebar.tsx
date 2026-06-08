@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard, BookOpen, Scroll, Trophy, User, GitBranch,
-  Swords, BarChart3, Settings, Flame,
+  Swords, BarChart3, Settings, Flame, Box, Layers, Sparkles, Gift, Heart, CalendarDays, Cpu, Star,
 } from 'lucide-react'
 import { cn } from '@/utils/cn'
 import { useGame } from '@/hooks/useGame'
@@ -16,6 +16,16 @@ const navItems = [
   { to: '/profile', icon: User, label: 'Character' },
   { to: '/skills', icon: GitBranch, label: 'Skill Trees' },
   { to: '/bosses', icon: Swords, label: 'Boss Battles' },
+  { to: '/dungeons', icon: Box, label: 'Dungeons' },
+  { to: '/inventory', icon: Layers, label: 'Inventory' },
+  { to: '/collection', icon: Sparkles, label: 'Collection' },
+  { to: '/spin-wheel', icon: Gift, label: 'Spin Wheel' },
+  { to: '/chests', icon: Gift, label: 'Chests' },
+  { to: '/pets', icon: Heart, label: 'Pets' },
+  { to: '/real-life-quests', icon: CalendarDays, label: 'Real Life' },
+  { to: '/seasons', icon: Sparkles, label: 'Seasons' },
+  { to: '/ai', icon: Cpu, label: 'AI Dashboard' },
+  { to: '/ai/mastery', icon: Star, label: 'AI Mastery' },
   { to: '/stats', icon: BarChart3, label: 'Statistics' },
   { to: '/settings', icon: Settings, label: 'Settings' },
 ]

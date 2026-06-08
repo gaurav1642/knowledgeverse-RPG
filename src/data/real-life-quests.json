@@ -1,0 +1,152 @@
+[
+  {
+    "id": "real-1",
+    "title": "Read 10 pages",
+    "description": "Read 10 pages of a book or article.",
+    "xpReward": 50,
+    "goldReward": 20,
+    "skillPointReward": 1,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-2",
+    "title": "Solve 1 DSA problem",
+    "description": "Solve one algorithm or data structure challenge.",
+    "xpReward": 70,
+    "goldReward": 25,
+    "skillPointReward": 1,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-3",
+    "title": "Study Python 20 minutes",
+    "description": "Spend at least 20 minutes learning Python.",
+    "xpReward": 60,
+    "goldReward": 20,
+    "skillPointReward": 1,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-4",
+    "title": "Exercise 15 minutes",
+    "description": "Move your body with 15 minutes of exercise.",
+    "xpReward": 40,
+    "goldReward": 15,
+    "skillPointReward": 0,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-5",
+    "title": "Learn 5 new words",
+    "description": "Memorize five new vocabulary words.",
+    "xpReward": 50,
+    "goldReward": 20,
+    "skillPointReward": 1,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-6",
+    "title": "Draft a study plan",
+    "description": "Write a learning plan for the next study session.",
+    "xpReward": 35,
+    "goldReward": 10,
+    "skillPointReward": 0,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-7",
+    "title": "Practice a skill for 30 min",
+    "description": "Spend 30 minutes practicing a real skill.",
+    "xpReward": 80,
+    "goldReward": 30,
+    "skillPointReward": 1,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-8",
+    "title": "Review notes",
+    "description": "Review your previous notes or flashcards.",
+    "xpReward": 45,
+    "goldReward": 15,
+    "skillPointReward": 0,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-9",
+    "title": "Build a mini project",
+    "description": "Work on a small personal project.",
+    "xpReward": 90,
+    "goldReward": 35,
+    "skillPointReward": 2,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-10",
+    "title": "Teach someone something",
+    "description": "Explain a concept to another person.",
+    "xpReward": 70,
+    "goldReward": 25,
+    "skillPointReward": 1,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-11",
+    "title": "Meditate 10 minutes",
+    "description": "Clear your mind with a short meditation.",
+    "xpReward": 25,
+    "goldReward": 10,
+    "skillPointReward": 0,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-12",
+    "title": "Summarize a lesson",
+    "description": "Write a short summary of what you learned today.",
+    "xpReward": 40,
+    "goldReward": 15,
+    "skillPointReward": 0,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-13",
+    "title": "Plan tomorrow\u2019s learning",
+    "description": "Set goals for your next learning session.",
+    "xpReward": 30,
+    "goldReward": 10,
+    "skillPointReward": 0,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-14",
+    "title": "Interview a mentor",
+    "description": "Ask someone for advice about learning or work.",
+    "xpReward": 70,
+    "goldReward": 25,
+    "skillPointReward": 1,
+    "completed": false,
+    "createdDate": ""
+  },
+  {
+    "id": "real-15",
+    "title": "Practice mindfulness",
+    "description": "Take a moment for focused awareness.",
+    "xpReward": 35,
+    "goldReward": 10,
+    "skillPointReward": 0,
+    "completed": false,
+    "createdDate": ""
+  }
+]
